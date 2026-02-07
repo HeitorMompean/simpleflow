@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SimpleFlow - Minimalist Productivity Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-stream"></i>
+                <h1>SimpleFlow</h1>
+                <span class="tagline">Minimalist Productivity</span>
+            </div>
+            <div class="header-controls">
+                <button id="themeToggle" class="btn-icon" title="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="exportBtn" class="btn-secondary" title="Export data">
+                    <i class="fas fa-download"></i> Export
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard">
+            <!-- Stats Overview -->
+            <section class="stats-overview">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalTasks">0</h3>
+                        <p>Total Tasks</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="completedTasks">0</h3>
+                        <p>Completed</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-sticky-note"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalNotes">0</h3>
+                        <p>Notes</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="upcomingEvents">0</h3>
+                        <p>Upcoming</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Tasks Section -->
+                <section class="section tasks-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-tasks"></i> Tasks</h2>
+                        <button id="addTaskBtn" class="btn-primary">
+                            <i class="fas fa-plus"></i> Add Task
+                        </button>
+                    </div>
+                    <div class="task-input-container">
+                        <input type="text" id="taskInput" placeholder="What needs to be done?">
+                        <button id="submitTaskBtn" class="btn-primary">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                    <div class="task-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="pending">Pending</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
+                    </div>
+                    <div id="tasksList" class="tasks-list">
+                        <!-- Tasks will be loaded here -->
+                        <div class="empty-state">
+                            <i class="fas fa-clipboard-list"></i>
+                            <p>No tasks yet. Add your first task above!</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Notes Section -->
+                <section class="section notes-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-sticky-note"></i> Notes</h2>
+                        <button id="addNoteBtn" class="btn-primary">
+                            <i class="fas fa-plus"></i> Add Note
+                        </button>
+                    </div>
+                    <div class="notes-input-container">
+                        <textarea id="noteInput" placeholder="Jot down your thoughts... (Supports Markdown)"></textarea>
+                        <button id="submitNoteBtn" class="btn-primary">
+                            <i class="fas fa-save"></i> Save
+                        </button>
+                    </div>
+                    <div id="notesList" class="notes-list">
+                        <!-- Notes will be loaded here -->
+                        <div class="empty-state">
+                            <i class="fas fa-edit"></i>
+                            <p>No notes yet. Add your first note above!</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Calendar Section -->
+            <section class="section calendar-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar-alt"></i> Calendar</h2>
+                    <div class="calendar-controls">
+                        <button id="prevMonth" class="btn-icon">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <h3 id="currentMonth">February 2026</h3>
+                        <button id="nextMonth" class="btn-icon">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <div class="day-header">Sun</div>
+                        <div class="day-header">Mon</div>
+                        <div class="day-header">Tue</div>
+                        <div class="day-header">Wed</div>
+                        <div class="day-header">Thu</div>
+                        <div class="day-header">Fri</div>
+                        <div class="day-header">Sat</div>
+                    </div>
+                    <div id="calendarGrid" class="calendar-grid">
+                        <!-- Calendar will be generated here -->
+                    </div>
+                </div>
+                <div class="events-list">
+                    <h3>Today's Events</h3>
+                    <div id="todayEvents" class="events-container">
+                        <div class="empty-state">
+                            <i class="fas fa-calendar-day"></i>
+                            <p>No events scheduled for today.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>SimpleFlow &copy; 2026 - Minimalist Productivity Dashboard</p>
+            <p class="footer-links">
+                <a href="#" id="clearData">Clear All Data</a> | 
+                <a href="#" id="importData">Import</a> | 
+                <a href="#" id="helpBtn">Help</a>
+            </p>
+        </footer>
+    </div>
+
+    <!-- Modals -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <h3>Add New Task</h3>
+            <input type="text" id="modalTaskInput" placeholder="Task description">
+            <div class="modal-actions">
+                <button id="cancelTaskBtn" class="btn-secondary">Cancel</button>
+                <button id="saveTaskBtn" class="btn-primary">Save Task</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="noteModal" class="modal">
+        <div class="modal-content">
+            <h3>Add New Note</h3>
+            <textarea id="modalNoteInput" placeholder="Note content (Markdown supported)"></textarea>
+            <div class="modal-actions">
+                <button id="cancelNoteBtn" class="btn-secondary">Cancel</button>
+                <button id="saveNoteBtn" class="btn-primary">Save Note</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="helpModal" class="modal">
+        <div class="modal-content">
+            <h3>SimpleFlow Help</h3>
+            <div class="help-content">
+                <h4>Features:</h4>
+                <ul>
+                    <li><strong>Tasks:</strong> Add, complete, and delete tasks</li>
+                    <li><strong>Notes:</strong> Write notes with Markdown support</li>
+                    <li><strong>Calendar:</strong> View monthly calendar with events</li>
+                    <li><strong>Dark Mode:</strong> Toggle between light and dark themes</li>
+                </ul>
+                <h4>Tips:</h4>
+                <ul>
+                    <li>Data is saved automatically in your browser</li>
+                    <li>Use the export feature to backup your data</li>
+                    <li>Markdown in notes supports **bold**, *italic*, and lists</li>
+                </ul>
+            </div>
+            <div class="modal-actions">
+                <button id="closeHelpBtn" class="btn-primary">Got it!</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
